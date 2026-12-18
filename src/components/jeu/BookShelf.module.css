@@ -1,0 +1,93 @@
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 36px);
+}
+
+.book {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cover {
+  aspect-ratio: 3 / 4;
+  margin-bottom: 14px;
+  background: var(--color-encre);
+  overflow: hidden;
+}
+
+.paysage {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: var(--color-brume-clair);
+  border: 1px solid var(--color-voile);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.4s ease;
+}
+
+.paysage .image {
+  height: auto;
+  object-fit: contain;
+}
+
+.book:hover .image {
+  scale: 1.03;
+}
+
+.title {
+  font-size: var(--text-h3);
+}
+
+.description {
+  font-size: var(--text-small);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-voile);
+  font-size: 0.8125rem;
+}
+
+.download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.download:hover {
+  color: var(--color-ecarlate);
+}
+
+@media (max-width: 1000px) {
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 48px;
+  }
+}
+
+@media (max-width: 560px) {
+  .shelf {
+    grid-template-columns: 1fr;
+  }
+  .cover {
+    max-width: 320px;
+  }
+}

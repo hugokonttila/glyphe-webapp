@@ -1,0 +1,208 @@
+/* Shared layout for inner pages. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: var(--container-texte);
+}
+
+.prose p,
+.narrow p {
+  font-weight: 300;
+}
+
+.aside {
+  padding-left: var(--space-4);
+  border-left: 1.5px solid var(--color-encre);
+}
+
+.narrow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: calc(var(--container-texte) + 2 * var(--gutter));
+}
+
+.relative {
+  position: relative;
+  overflow: hidden;
+}
+
+.watermark {
+  position: absolute;
+  right: -60px;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(44vw, 520px);
+}
+
+.painting {
+  width: 100%;
+  height: auto;
+}
+
+.spaced {
+  margin-top: var(--space-6);
+}
+
+.headRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.headText {
+  max-width: 420px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.5vw, 36px);
+  margin-top: var(--space-5);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1.5px solid var(--color-encre);
+}
+
+.cardTitle {
+  font-size: var(--text-h3);
+}
+
+.cardText {
+  font-size: var(--text-small);
+  font-weight: 300;
+}
+
+.mapLink {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-decoration: none;
+}
+
+.map {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: screen;
+}
+
+.steps {
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: clamp(20px, 2.5vw, 36px);
+  margin-top: var(--space-5);
+}
+
+.step {
+  counter-increment: step;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1.5px solid var(--color-encre);
+}
+
+.step::before {
+  content: counter(step, upper-roman);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-etain);
+}
+
+.stepTitle {
+  font-size: 1.25rem;
+}
+
+.stepText {
+  font-size: var(--text-small);
+  font-weight: 300;
+}
+
+.demo {
+  margin-top: var(--space-5);
+  max-width: 760px;
+}
+
+.list {
+  list-style: square;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 1.2em;
+}
+
+.list li::marker {
+  color: var(--color-ecarlate);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+  margin-top: 8px;
+}
+
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: var(--container-texte);
+}
+
+.legal h2 {
+  font-size: var(--text-h3);
+  margin-bottom: 8px;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-height: 50vh;
+  justify-content: center;
+}
+
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .headRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .aside {
+    padding-left: var(--space-3);
+  }
+}
+
+@media (max-width: 560px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

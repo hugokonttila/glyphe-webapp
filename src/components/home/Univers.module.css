@@ -1,0 +1,28 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.texte {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: screen;
+}
+
+.epoques {
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

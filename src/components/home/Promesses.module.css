@@ -1,0 +1,44 @@
+.promesses {
+  padding-block: 24px var(--space-6);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 40px 0;
+  border-top: 1.5px solid var(--color-encre);
+}
+
+.item:first-child {
+  padding-left: 0;
+}
+
+.item:last-child {
+  padding-right: 0;
+}
+
+.titre {
+  font-size: var(--text-h3);
+}
+
+.texte {
+  font-weight: 300;
+}
+
+@media (max-width: 900px) {
+  .list {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .item,
+  .item:first-child,
+  .item:last-child {
+    padding: 24px 0 0;
+  }
+}

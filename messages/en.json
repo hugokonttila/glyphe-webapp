@@ -1,0 +1,445 @@
+{
+  "Meta": {
+    "siteName": "Glyphes",
+    "titleTemplate": "%s · Glyphes",
+    "defaultTitle": "Glyphes — a tabletop roleplaying game",
+    "description": "The world has lost its oceans. Glyphes is a tabletop roleplaying game by Studio 1D: explore the mist, awaken glyphs, cross the ages. Free PDFs (in French for now).",
+    "univers": {
+      "title": "The world",
+      "description": "The Breaking of the World, the mist that drains all colour, the Flux, the eras and the factions of Glyphes."
+    },
+    "jeu": {
+      "title": "The game",
+      "description": "The rules of Glyphes in five minutes: trials, dice, glyphs, peoples and character creation."
+    },
+    "temple": {
+      "title": "The Scarlet Temple",
+      "description": "The Scarlet Temple, the first official Glyphes adventure: a two-act introduction set in Deux-Rives."
+    },
+    "ressources": {
+      "title": "Downloads",
+      "description": "Download the Core Module, the Creature Guide, The Scarlet Temple and the character sheet for free."
+    },
+    "legal": {
+      "title": "Legal notice",
+      "description": "Legal notice, credits and personal data for the Glyphes website."
+    },
+    "notFound": {
+      "title": "Page not found"
+    }
+  },
+  "Common": {
+    "skipLink": "Skip to content",
+    "studio": "Studio 1D",
+    "tagline": "Tabletop roleplaying game",
+    "download": "Download",
+    "playable": "Playable today",
+    "comingSoon": "Coming soon",
+    "freeNote": "Free · PDF · in French for now"
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "home": "Glyphes, home",
+    "univers": "The world",
+    "jeu": "The game",
+    "aventures": "Adventures",
+    "ressources": "Downloads",
+    "cta": "Download",
+    "menuOpen": "Open the menu",
+    "menuClose": "Close the menu",
+    "menuTitle": "Menu",
+    "language": "Language",
+    "switchTo": "Français",
+    "switchToLabel": "Lire en français"
+  },
+  "StickyCta": {
+    "label": "Download the game · free"
+  },
+  "Newsletter": {
+    "title": "Join the expedition",
+    "text": "New modules, adventures, open tables: hear about it when the mist lifts.",
+    "label": "Your email address",
+    "placeholder": "you@example.com",
+    "submit": "Sign up",
+    "social": "Follow us"
+  },
+  "Footer": {
+    "line": "A roleplaying game by Studio 1D.",
+    "credits": "Illustrations Maia Cheverry · Writing and maps Aoidos · Layout Lee Tosphère",
+    "legal": "Legal notice"
+  },
+  "Home": {
+    "hero": {
+      "label": "Tabletop roleplaying game · Studio 1D",
+      "title": "The world has lost its oceans.",
+      "lead": "In their place, a grey mist that drains every colour and hides forgotten lands. Play those who dare to go down into it — and the magic of glyphs, which always comes at a price.",
+      "cta": "Download the game",
+      "link": "Discover the world",
+      "altCervide": "A Cervid woman with stag antlers, wrapped in a cloak",
+      "altHybride": "A Hybrid with a crooked smile"
+    },
+    "promesses": {
+      "label": "What awaits you",
+      "explorer": {
+        "num": "I",
+        "titre": "Explore the mist",
+        "texte": "Seas turned to fog, creatures, ruins of the First People. You walk in as you would into water — you don’t always walk out."
+      },
+      "magie": {
+        "num": "II",
+        "titre": "Magic has a price",
+        "texte": "Evokers plunge their soul into the Flux to awaken a glyph. Go too deep, and the spirit storm takes them."
+      },
+      "epoques": {
+        "num": "III",
+        "titre": "Many eras",
+        "texte": "One core set of rules, era modules on top: from the medieval fantasy of the New Empire to the industrial revolutions of magic."
+      }
+    },
+    "univers": {
+      "label": "Chapter I · The world",
+      "title": "The Breaking of the World",
+      "quote": "Once inside the mist, your perception shifts. It seems to abolish any distinction between colours.",
+      "quoteBy": "Account of Sarielle Frenn, sole known survivor of the Grise-Forge expedition, 1527 AE",
+      "link": "Explore the atlas",
+      "mapAlt": "Map of the known world: a continent bordered by the seas of mist",
+      "erasLabel": "The eras · AE = After the Evocation"
+    },
+    "peuples": {
+      "label": "Chapter II · The peoples",
+      "title": "Who will go down?",
+      "intro": "Humans, arboreids, plant fairies, shades, hybrids, lycans, cervids, ursids… Each with their own traits, their own tongue, their own reason to face the mist.",
+      "link": "See all the peoples"
+    },
+    "jeu": {
+      "label": "Chapter III · The game",
+      "title": "Easy to start, rich to play.",
+      "text": "Your skill says how many dice to roll, your characteristic says their size — from D4 to D12. Every die that meets the difficulty is a success. Enough successes, and you pass the trial.",
+      "link": "Read the rules in 5 minutes"
+    },
+    "magie": {
+      "label": "Chapter IV · Magic",
+      "title": "Awaken a glyph. Pray you come back.",
+      "text": "Glyphs are only partly carved into our world: their reflections sleep in the Flux. The evoker plunges their soul into it, chooses the magnitude of the effect — and pays for it in spirit storm."
+    },
+    "bestiaire": {
+      "label": "Bestiary",
+      "title": "What prowls in the mist",
+      "cta": "Open the bestiary"
+    },
+    "temple": {
+      "label": "First official adventure",
+      "title": "The <accent>Scarlet</accent> Temple",
+      "teaser": "Up to their necks in debt, your characters plan the perfect heist at the archives of Deux-Rives. A flawless plan, which surely won’t decide the fate of thousands. Right?",
+      "tag1": "Introduction",
+      "tag1Detail": "New players & GMs",
+      "tag2": "New Empire",
+      "tag2Detail": "or Expeditions",
+      "cta": "Download the adventure",
+      "link": "Discover the adventure",
+      "imageAlt": "Painting of the city of Deux-Rives, split in two by a river, at the edge of the mist",
+      "caption": "City of Deux-Rives"
+    },
+    "ressources": {
+      "label": "Downloads",
+      "title": "Everything to play tonight",
+      "text": "The books as PDFs, the fillable character sheet. A table, some dice, and off you go."
+    }
+  },
+  "Peuples": {
+    "arboreides": {
+      "nom": "Arboreids",
+      "trait": "A plant people. Their birth is called the blooming.",
+      "alt": "Arboreid, a plant-like figure with carved bark"
+    },
+    "fees": {
+      "nom": "Plant fairies",
+      "trait": "Bark skin, dragonfly wings, a jovial temper.",
+      "alt": "Kneeling plant fairy, dragonfly wings spread"
+    },
+    "ombres": {
+      "nom": "Shades",
+      "trait": "Come from the heart of the mist. Their eyes: two black wells.",
+      "alt": "Portrait of a Shade with entirely black eyes"
+    },
+    "ursides": {
+      "nom": "Ursids",
+      "trait": "Nomadic, sturdy, rarely where you expect them.",
+      "alt": "Ursid in chainmail, pipe in mouth"
+    },
+    "cervides": {
+      "nom": "Cervids",
+      "trait": "Idealists by nature.",
+      "alt": "Cervid woman with stag antlers, wrapped in a cloak"
+    },
+    "hybrides": {
+      "nom": "Hybrids",
+      "trait": "A young people, already dying out.",
+      "alt": "Smiling Hybrid with pointed ears"
+    }
+  },
+  "Creatures": {
+    "gardien": {
+      "nom": "Iron-silver guardian",
+      "menace": "Indestructible. It hunts, and it does not stop.",
+      "alt": "Iron-silver guardian, a slender figure bristling with blades"
+    },
+    "mycoides": {
+      "nom": "Mycoids",
+      "menace": "Spores, poison, disease.",
+      "alt": "Two mycoids, small mushroom creatures"
+    },
+    "gobelin": {
+      "nom": "Goblins",
+      "menace": "Where there is one, there are ten.",
+      "alt": "Goblin in leather armour, pack on its back"
+    },
+    "kutka": {
+      "nom": "Kutkas",
+      "menace": "Fast. Their charge is deadly.",
+      "alt": "Kutka, a large dark-feathered running bird"
+    }
+  },
+  "Epoques": {
+    "an0": {
+      "annee": "Year 0",
+      "texte": "The first evocation. An archivist of Solstice receives a letter… and the reply he has not written yet."
+    },
+    "traite": {
+      "annee": "1428",
+      "texte": "Treaty of Solstice and Nocturne. The human Empire has fallen; the Free Territories are born."
+    },
+    "nouvelEmpire": {
+      "annee": "1527",
+      "titre": "New Empire",
+      "texte": "Medieval fantasy, city-states, factions, expeditions into the mist."
+    },
+    "expeditions": {
+      "annee": "Expeditions",
+      "texte": "The industrial age of magic. Era module coming soon."
+    },
+    "orbite": {
+      "annee": "3491",
+      "texte": "First orbital flight of a Hydra ship. The bottom of the mist remains out of reach."
+    }
+  },
+  "Dice": {
+    "label": "Example · Climbing a rock face",
+    "setup": "Difficulty <strong>Common (4+)</strong>, rank 2 — you need two dice showing 4 or more.",
+    "rollLabel": "Roll of 3D6: 5, 4 and 2",
+    "die": "Die: {value}, {result, select, hit {success} other {failure}}",
+    "verdict": "Success",
+    "detail": "2 successes · 1 failure",
+    "ladderLabel": "Difficulty types",
+    "ladderItem": "{name} · {score}"
+  },
+  "Difficultes": {
+    "nul": "None",
+    "commun": "Common",
+    "heroique": "Heroic",
+    "grandiose": "Grand",
+    "legendaire": "Legendary",
+    "mythique": "Mythic"
+  },
+  "Magnitudes": {
+    "label": "Magnitudes of an evocation",
+    "commune": "Common",
+    "heroique": "Heroic",
+    "grandiose": "Grand",
+    "legendaire": "Legendary",
+    "mythique": "Mythic"
+  },
+  "Ouvrages": {
+    "moduleCoeur": {
+      "titre": "Core Module",
+      "description": "Rules, character creation, glyphs and the New Empire era.",
+      "alt": "Cover: New Empire, the year 1527 AE"
+    },
+    "bestiaire": {
+      "titre": "Creature Guide",
+      "description": "Guardians, plant and mineral creatures, wildlife.",
+      "alt": "Cover: Creature Guide"
+    },
+    "temple": {
+      "titre": "The Scarlet Temple",
+      "description": "A two-act introductory adventure, maps and NPCs included.",
+      "alt": "Cover: A Glyphes adventure, The Scarlet Temple"
+    },
+    "fiche": {
+      "titre": "Character sheet",
+      "description": "Fillable: complete it on screen or print it.",
+      "alt": "Preview of the character sheet"
+    },
+    "format": "PDF (FR) · {size, number} MB",
+    "downloadLabel": "Download {title} (PDF in French, {size, number} MB)"
+  },
+  "Univers": {
+    "label": "The world",
+    "title": "The world",
+    "lead": "Thousands of years ago, the Breaking of the World made the oceans vanish. In their place: a mist you can walk in, breathe in… and get lost in.",
+    "brume": {
+      "label": "The mist",
+      "title": "A sea you can breathe",
+      "p1": "Along the coasts of the known world, a mist gathers where the sea used to be. You walk into it slowly, as into water — except you don’t float, and you can breathe.",
+      "p2": "Inside, colours vanish: the world becomes shades of grey. Hostile creatures, plants with deadly defences, hallucinogenic clouds… and still people go down, for wealth, for science or for glory.",
+      "quote": "The bottom of the mist is as dangerous and as hard to reach as ever. And new discoveries are frequent there.",
+      "quoteBy": "Account of Sarielle Frenn, 1527 AE"
+    },
+    "dieux": {
+      "label": "Existence, Space, World",
+      "title": "A sky that keeps a secret",
+      "p1": "World is a concept-god made planet, the son of Existence and Space. During the Breaking he was shattered and his oceans escaped. Space gave him of his own substance to fill them: so the seas of mist were born.",
+      "p2": "Existence made him one more moon, Order, to hide the second sun that caused the drought. That star, Chaos, has been eclipsed ever since: nights shimmer violet, and the auroras are cyan and azure.",
+      "imageAlt": "Painted landscape: a river, a ship and, in the sky, an eclipsed black sun"
+    },
+    "flux": {
+      "label": "The Flux",
+      "title": "Where the glyphs sleep",
+      "p1": "The Flux is a volatile plane of existence that no body can enter. The first evokers described it as a raging sea where the soul dives to find a glyph’s reflection.",
+      "p2": "Glyphs are only partly carved into reality; their last fragments, the reflections, are imprinted in the Flux. Some call it the realm of the dead. The Academy of Solstice leans towards the theory of life: the Flux as the soul of the universe."
+    },
+    "epoques": {
+      "label": "The eras",
+      "title": "One world, many ages",
+      "text": "Dates are counted in AE, After the Evocation. The Core Module is set in 1527; other eras will follow, with the same rules.",
+      "imageAlt": "A ship hanging above the mist"
+    },
+    "factions": {
+      "label": "The factions",
+      "title": "Those who pull the strings",
+      "hydre": {
+        "nom": "The Hydra",
+        "sous": "Merchant Confederation of the Free Territories",
+        "texte": "Trade routes, tolls, currency: the CMTL runs the logistics of the known world. It is led by a circle of elected merchants, hence its nickname and its coat of arms."
+      },
+      "messagers": {
+        "nom": "The Messengers",
+        "sous": "Cult of Death",
+        "texte": "Founded in 678 AE by an evoker who came back from a spirit storm. They once guided the dying; today their hidden lodges worship death."
+      },
+      "tisserands": {
+        "nom": "The Weavers",
+        "sous": "“Prediction is power”",
+        "texte": "Bound to Fate, they hunt oracles, born with the glyph of Sight carved in their iris, to read possible futures and steer the world towards the one that suits them."
+      },
+      "academie": {
+        "nom": "The Academy of Solstice",
+        "sous": "Sol’kerim",
+        "texte": "Once the Archives of Imperial Knowledge, it records, tracks and trains those who can evoke."
+      }
+    },
+    "atlas": {
+      "label": "Atlas",
+      "title": "The known world",
+      "text": "From the Grey Mountains to the southern coast, the Free Territories and their city-states. Beyond: the mist.",
+      "open": "Open the full-size map"
+    }
+  },
+  "Jeu": {
+    "label": "The game",
+    "title": "The game",
+    "lead": "Rules that fit on one page, depth you discover by playing. Here is the gist in five minutes.",
+    "regles": {
+      "label": "Trials",
+      "title": "The rules in five minutes",
+      "steps": {
+        "carac": {
+          "titre": "Your characteristic sets the die size",
+          "texte": "Six characteristics — Might, Agility, Constitution for the body; Faith, Mind, Social for the soul. Each one is a die, from D4 to D12."
+        },
+        "aptitude": {
+          "titre": "Your skill sets the number of dice",
+          "texte": "Light Foot at level 3? You roll three Agility dice."
+        },
+        "difficulte": {
+          "titre": "The difficulty type sets the score to beat",
+          "texte": "Every die equal to or above the difficulty is a success. The GM keeps it secret until the roll."
+        },
+        "rang": {
+          "titre": "The rank says how many successes you need",
+          "texte": "Enough successes and the trial is passed. To raise the stakes, the GM raises the rank before the difficulty."
+        },
+        "points": {
+          "titre": "Body and soul points make the difference",
+          "texte": "Spend one to grow your die by a step: a D6 becomes a D8. You start with two of each."
+        }
+      }
+    },
+    "glyphes": {
+      "label": "Glyphs",
+      "title": "Immerse, evoke, pay",
+      "p1": "To evoke, the evoker plunges their soul into the Flux in search of a glyph’s reflection. The player picks the difficulty of the immersion, from Common to Mythic: the deeper, the stronger.",
+      "p2": "Every die that misses the chosen difficulty adds a point of spirit storm. Evocation gnaws at the soul, and can destroy it.",
+      "glypheFeu": "Glyph of Fire"
+    },
+    "peuples": {
+      "label": "The peoples",
+      "title": "Choose who you are",
+      "text": "Each people brings its senses, its characteristic bonuses and its history. Here are six; the Core Module covers them all."
+    },
+    "creation": {
+      "label": "Create a character",
+      "title": "A character in five steps",
+      "steps": {
+        "peuple": "Choose a people and its characteristic bonuses.",
+        "caracs": "Your six characteristics start at D4; your people and your background make them grow.",
+        "aptitudes": "You have one level in every skill, plus five levels to spread (three at most in any one skill).",
+        "points": "Write down two body points, two soul points and a resilience of 4.",
+        "glyphes": "Evoker, wild or marked? Decide your bond with the glyphs, and what it will cost you."
+      },
+      "cta": "Download the character sheet"
+    }
+  },
+  "Temple": {
+    "label": "Adventure · Introduction",
+    "intro": "A two-act adventure to discover Glyphes, written for new players and new GMs. Play it in the New Empire, or in the age of Expeditions.",
+    "contenu": {
+      "label": "In the booklet",
+      "title": "What you’ll find inside",
+      "actes": "Two acts, from the Wasps’ Nest inn to the heart of the mist.",
+      "cartes": "Maps of Deux-Rives and of the archives.",
+      "pnj": "Ready-to-play NPC profiles in the appendix.",
+      "conseils": "Advice for running it: stakes, approaches, pacing."
+    },
+    "lieu": {
+      "label": "Deux-Rives",
+      "title": "A city split in two",
+      "text": "A small southern city cut by a river, where the Academy of Solstice keeps an archive. Your characters, meanwhile, owe 120 silver pieces to a Hydra trader.",
+      "planAlt": "Floor plan of an inn, from the booklet",
+      "sceneAlt": "An archivist among the shelves, ink sketch"
+    },
+    "noSpoil": "The rest? It’s in the booklet. Players don’t need to know more.",
+    "cta": "Download the adventure",
+    "secondary": "You’ll also need the Core Module"
+  },
+  "Ressources": {
+    "label": "Downloads",
+    "title": "Downloads",
+    "lead": "Everything is free, as PDFs. The books are in French for now. Print, share, play.",
+    "licence": "The files are provided for personal and table use. For any other use, contact Studio 1D."
+  },
+  "Legal": {
+    "title": "Legal notice",
+    "editeur": {
+      "title": "Publisher",
+      "text": "Studio 1D. Address and publication director: to be completed."
+    },
+    "hebergeur": {
+      "title": "Hosting",
+      "text": "Amazon Web Services EMEA SARL, 38 avenue John F. Kennedy, L-1855 Luxembourg."
+    },
+    "credits": {
+      "title": "Credits",
+      "text": "Illustrations: Maia Cheverry. Writing and maps: Aoidos. Layout: Lee Tosphère. The illustrations and texts of Glyphes belong to their authors."
+    },
+    "donnees": {
+      "title": "Personal data",
+      "text": "This site sets no tracking cookies. The email address you enter for the newsletter is passed to our mailing provider and only used to write to you; you can unsubscribe at any time."
+    }
+  },
+  "NotFound": {
+    "title": "Lost in the mist",
+    "text": "This page doesn’t exist, or it vanished along with the colours.",
+    "link": "Back to the home page"
+  }
+}

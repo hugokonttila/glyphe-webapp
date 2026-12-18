@@ -1,0 +1,76 @@
+.scene {
+  position: relative;
+}
+
+.lineup {
+  --max-h: clamp(260px, 36vw, 480px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(16px, 3vw, 48px);
+}
+
+.creature {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.image {
+  width: auto;
+  height: calc(var(--max-h) * var(--h));
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.caption {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 24ch;
+}
+
+.nom {
+  font-weight: 600;
+  font-size: var(--text-small);
+}
+
+.menace {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.fog {
+  position: absolute;
+  inset: auto 0 0;
+  height: 45%;
+  background: linear-gradient(
+    180deg,
+    rgb(232 232 230 / 0) 0%,
+    rgb(232 232 230 / 0.7) 55%,
+    rgb(232 232 230 / 0) 100%
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .lineup {
+    --max-h: 300px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    padding-bottom: 12px;
+  }
+  .creature {
+    flex: 0 0 55%;
+    scroll-snap-align: center;
+  }
+  .fog {
+    display: none;
+  }
+}

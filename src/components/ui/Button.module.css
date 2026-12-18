@@ -1,0 +1,75 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 26px;
+  border: 1.5px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1.2;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.icon {
+  flex: none;
+  transition: translate 0.2s ease;
+}
+
+.button:hover .icon {
+  translate: 0 2px;
+}
+
+/* Cire écarlate: the one primary action per screen. */
+.cire {
+  background: var(--color-ecarlate);
+  color: #fff;
+}
+.cire:hover {
+  background: #8a1a16;
+}
+
+/* Encre: secondary, on Brume grounds. Its arrow glows Aurore. */
+.encre {
+  background: var(--color-encre);
+  color: var(--color-brume);
+}
+.encre .icon {
+  color: var(--color-aurore);
+}
+.encre:hover {
+  background: var(--color-encre-doux);
+}
+
+.contour {
+  border-color: currentColor;
+  color: inherit;
+}
+.contour:hover {
+  background: var(--color-encre);
+  color: var(--color-brume);
+  border-color: var(--color-encre);
+}
+
+.lien {
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1.5px solid currentColor;
+}
+.lien:hover {
+  color: var(--color-etain);
+}
+
+:global(.encre) .lien:hover {
+  color: var(--color-aurore);
+}
+:global(.encre) .contour:hover {
+  background: var(--color-brume);
+  color: var(--color-encre);
+  border-color: var(--color-brume);
+}

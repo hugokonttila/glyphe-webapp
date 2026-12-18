@@ -1,0 +1,38 @@
+.sigil {
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.filigrane {
+  opacity: 0.12;
+}
+
+/* Awakened: the final, glowing state is the default (no-support and reduced-motion). */
+.eveil {
+  filter: drop-shadow(0 0 3px rgb(127 214 232 / 0.9))
+    drop-shadow(0 0 18px rgb(127 214 232 / 0.75));
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .eveil {
+      animation: awaken linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 50%;
+    }
+  }
+}
+
+@keyframes awaken {
+  from {
+    opacity: 0.3;
+    filter: drop-shadow(0 0 0 rgb(127 214 232 / 0))
+      drop-shadow(0 0 0 rgb(127 214 232 / 0));
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px rgb(127 214 232 / 0.9))
+      drop-shadow(0 0 18px rgb(127 214 232 / 0.75));
+  }
+}

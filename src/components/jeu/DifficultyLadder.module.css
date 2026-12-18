@@ -1,0 +1,45 @@
+.ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  align-items: end;
+}
+
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar {
+  display: block;
+  background: var(--color-voile);
+}
+
+.active .bar {
+  background: var(--color-encre);
+}
+
+.name {
+  font-size: 0.75rem;
+  color: var(--color-etain);
+  white-space: nowrap;
+}
+
+.active .name {
+  color: var(--color-encre);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 16px;
+  }
+}

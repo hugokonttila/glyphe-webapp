@@ -1,0 +1,155 @@
+.hero {
+  position: relative;
+  min-height: max(calc(100svh - var(--header-height)), 680px);
+  max-height: 920px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  margin-top: calc(-1 * var(--header-height));
+  padding-top: var(--header-height);
+}
+
+.fond,
+.personnages,
+.voile {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fond {
+  z-index: -3;
+}
+
+.brume {
+  position: absolute;
+  inset: 0;
+  width: 120%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+.brume1 {
+  opacity: 0.55;
+  animation: derive 80s ease-in-out infinite alternate;
+}
+
+.brume2 {
+  opacity: 0.25;
+  transform: scaleX(-1);
+  animation: derive 110s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes derive {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -14% 2%;
+  }
+}
+
+.sceau {
+  position: absolute;
+  right: -2%;
+  top: 6%;
+  width: min(50vw, 720px);
+}
+
+.personnages {
+  z-index: -2;
+}
+
+.hybride,
+.cervide {
+  position: absolute;
+  height: auto;
+}
+
+.hybride {
+  right: 0;
+  top: 8%;
+  width: min(32vw, 460px);
+}
+
+.cervide {
+  right: 15%;
+  bottom: -4%;
+  width: min(29vw, 420px);
+}
+
+.voile {
+  z-index: -1;
+  top: auto;
+  height: 38%;
+  background: linear-gradient(
+    180deg,
+    rgb(232 232 230 / 0) 0%,
+    rgb(232 232 230 / 0.85) 55%,
+    var(--color-brume) 100%
+  );
+}
+
+.contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-block: 64px 80px;
+}
+
+.contenu > * {
+  max-width: 720px;
+}
+
+.titre {
+  font-size: var(--text-h1);
+  line-height: 1.04;
+  max-width: 11ch;
+}
+
+.lead {
+  max-width: 580px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+  padding-top: 8px;
+}
+
+.note {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    align-items: flex-start;
+    min-height: 100svh;
+    max-height: none;
+  }
+  .contenu {
+    gap: 20px;
+    padding-block: 24px 0;
+  }
+  /* On phones the sticky download bar carries the CTA. */
+  .actions,
+  .note,
+  .hybride,
+  .sceau {
+    display: none;
+  }
+  .cervide {
+    right: -6%;
+    bottom: 0;
+    width: 80vw;
+    max-width: 360px;
+  }
+  .voile {
+    height: 26%;
+  }
+}

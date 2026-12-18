@@ -1,0 +1,59 @@
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.gallery[data-count="6"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.figure {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  margin-bottom: 14px;
+  border-bottom: 1.5px solid var(--color-encre);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+
+.nom {
+  font-size: var(--text-h3);
+}
+
+.trait {
+  font-size: var(--text-small);
+  line-height: 1.55;
+}
+
+@media (max-width: 767px) {
+  .gallery,
+  .gallery[data-count="6"] {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    padding-bottom: 12px;
+    scrollbar-width: thin;
+  }
+  .card {
+    flex: 0 0 70%;
+    scroll-snap-align: start;
+  }
+}

@@ -1,0 +1,61 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.eras {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--color-encre-filet);
+}
+
+.eras li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 24px 0 0;
+}
+
+.annee {
+  font-size: var(--text-h3);
+  color: var(--color-cendre);
+}
+
+.texte {
+  font-size: var(--text-small);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.jouable {
+  border-top: 3px solid var(--color-brume);
+  margin-top: -2px;
+}
+
+.jouable .annee {
+  color: var(--color-brume);
+}
+
+.badge {
+  color: var(--color-aurore);
+  font-weight: 600;
+}
+
+/* Designed for Encre grounds. */
+
+@media (max-width: 900px) {
+  .eras {
+    grid-template-columns: 1fr;
+    border-top: 0;
+    border-left: 1px solid var(--color-encre-filet);
+  }
+  .eras li {
+    padding: 0 0 28px 24px;
+  }
+  .jouable {
+    border-top: 0;
+    border-left: 3px solid var(--color-brume);
+    margin: 0 0 0 -2px;
+  }
+}

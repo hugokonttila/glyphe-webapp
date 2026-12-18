@@ -1,0 +1,445 @@
+{
+  "Meta": {
+    "siteName": "Glyphes",
+    "titleTemplate": "%s · Glyphes",
+    "defaultTitle": "Glyphes — jeu de rôle sur table",
+    "description": "Le monde a perdu ses océans. Glyphes est un jeu de rôle sur table du Studio 1D : explorez la brume, éveillez des glyphes, traversez les époques. Gratuit, en PDF, en français.",
+    "univers": {
+      "title": "L’univers",
+      "description": "La Brisure du Monde, la brume qui efface les couleurs, le Flux, les époques et les factions de Glyphes."
+    },
+    "jeu": {
+      "title": "Le jeu",
+      "description": "Les règles de Glyphes en cinq minutes : épreuves, dés, glyphes, peuples et création de personnage."
+    },
+    "temple": {
+      "title": "Le Temple Écarlate",
+      "description": "Le Temple Écarlate, première aventure officielle de Glyphes : une initiation en deux actes à Deux-Rives."
+    },
+    "ressources": {
+      "title": "Ressources",
+      "description": "Téléchargez gratuitement le Module Cœur, le Guide des Créatures, Le Temple Écarlate et la fiche de personnage."
+    },
+    "legal": {
+      "title": "Mentions légales",
+      "description": "Mentions légales, crédits et données personnelles du site Glyphes."
+    },
+    "notFound": {
+      "title": "Page introuvable"
+    }
+  },
+  "Common": {
+    "skipLink": "Aller au contenu",
+    "studio": "Studio 1D",
+    "tagline": "Jeu de rôle sur table",
+    "download": "Télécharger",
+    "playable": "Jouable aujourd’hui",
+    "comingSoon": "À venir",
+    "freeNote": "Gratuit · PDF · en français"
+  },
+  "Nav": {
+    "label": "Navigation principale",
+    "home": "Glyphes, accueil",
+    "univers": "L’univers",
+    "jeu": "Le jeu",
+    "aventures": "Aventures",
+    "ressources": "Ressources",
+    "cta": "Télécharger",
+    "menuOpen": "Ouvrir le menu",
+    "menuClose": "Fermer le menu",
+    "menuTitle": "Menu",
+    "language": "Langue",
+    "switchTo": "English",
+    "switchToLabel": "Read in English"
+  },
+  "StickyCta": {
+    "label": "Télécharger le jeu · gratuit"
+  },
+  "Newsletter": {
+    "title": "Rejoignez l’expédition",
+    "text": "Nouveaux modules, aventures, parties ouvertes : soyez prévenu quand la brume se lève.",
+    "label": "Votre adresse e-mail",
+    "placeholder": "votre@courriel.fr",
+    "submit": "S’inscrire",
+    "social": "Nous suivre"
+  },
+  "Footer": {
+    "line": "Un jeu de rôle du Studio 1D.",
+    "credits": "Illustrations Maia Cheverry · Textes et cartographie Aoidos · Mise en page Lee Tosphère",
+    "legal": "Mentions légales"
+  },
+  "Home": {
+    "hero": {
+      "label": "Jeu de rôle sur table · Studio 1D",
+      "title": "Le monde a perdu ses océans.",
+      "lead": "À leur place, une brume grise qui efface les couleurs et cache des terres oubliées. Incarnez ceux qui osent y descendre — et la magie des glyphes, qui se paie toujours.",
+      "cta": "Télécharger le jeu",
+      "link": "Découvrir l’univers",
+      "altCervide": "Une Cervidée aux bois de cerf, drapée dans une cape",
+      "altHybride": "Un Hybride, sourire en coin"
+    },
+    "promesses": {
+      "label": "Ce qui vous attend",
+      "explorer": {
+        "num": "I",
+        "titre": "Explorer la brume",
+        "texte": "Des mers devenues brouillard, des créatures, des ruines du Premier Peuple. On y entre comme dans l’eau — on n’en ressort pas toujours."
+      },
+      "magie": {
+        "num": "II",
+        "titre": "Une magie qui se paie",
+        "texte": "Les évocateurs plongent leur âme dans le Flux pour éveiller un glyphe. Trop loin, et la tempête spirituelle les emporte."
+      },
+      "epoques": {
+        "num": "III",
+        "titre": "Plusieurs époques",
+        "texte": "Un seul cœur de règles, des modules d’époque : de la fantasy médiévale du Nouvel Empire aux révolutions industrielles de la magie."
+      }
+    },
+    "univers": {
+      "label": "Chapitre I · L’univers",
+      "title": "La Brisure du Monde",
+      "quote": "Une fois dans la brume, une altération de la perception se fait sentir. Elle semble abolir toute distinction des couleurs.",
+      "quoteBy": "Récit de Sarielle Frenn, seule survivante connue de l’expédition de Grise-Forge, 1527 AE",
+      "link": "Explorer l’atlas",
+      "mapAlt": "Carte du monde connu : un continent bordé par les mers des brumes",
+      "erasLabel": "Les époques · AE = Après l’Évocation"
+    },
+    "peuples": {
+      "label": "Chapitre II · Les peuples",
+      "title": "Qui descendra ?",
+      "intro": "Humains, arboréides, fées végétales, ombres, hybrides, lycans, cervidés, ursidés… Chacun avec ses traits, sa langue, sa raison d’affronter la brume.",
+      "link": "Voir tous les peuples"
+    },
+    "jeu": {
+      "label": "Chapitre III · Le jeu",
+      "title": "Simple à lancer, riche à jouer.",
+      "text": "Votre aptitude dit combien de dés lancer, votre caractéristique leur taille — du D4 au D12. Chaque dé qui atteint la difficulté est une réussite. Assez de réussites, et l’épreuve est franchie.",
+      "link": "Lire les règles en 5 minutes"
+    },
+    "magie": {
+      "label": "Chapitre IV · La magie",
+      "title": "Éveillez un glyphe. Priez pour revenir.",
+      "text": "Les glyphes ne sont qu’en partie gravés dans notre monde : leurs reflets dorment dans le Flux. L’évocateur y plonge son âme, choisit la magnitude de son effet — et en paie le prix en tempête spirituelle."
+    },
+    "bestiaire": {
+      "label": "Bestiaire",
+      "title": "Ce qui rôde dans la brume",
+      "cta": "Ouvrir le bestiaire"
+    },
+    "temple": {
+      "label": "Première aventure officielle",
+      "title": "Le Temple <accent>Écarlate</accent>",
+      "teaser": "Criblés de dettes, vos personnages préparent un cambriolage parfait aux archives de Deux-Rives. Un plan sans accroc, qui ne décidera sûrement pas du sort de milliers de personnes. N’est-ce pas ?",
+      "tag1": "Initiation",
+      "tag1Detail": "Joueurs & MJ débutants",
+      "tag2": "Nouvel Empire",
+      "tag2Detail": "ou Expéditions",
+      "cta": "Télécharger l’aventure",
+      "link": "Découvrir l’aventure",
+      "imageAlt": "Peinture de la cité de Deux-Rives, coupée en deux par un fleuve, au bord de la brume",
+      "caption": "Cité de Deux-Rives"
+    },
+    "ressources": {
+      "label": "Ressources",
+      "title": "Tout pour jouer ce soir",
+      "text": "Les livres en PDF, la fiche de personnage éditable. Une table, des dés, et c’est parti."
+    }
+  },
+  "Peuples": {
+    "arboreides": {
+      "nom": "Arboréides",
+      "trait": "Peuple végétal. Leur naissance s’appelle l’éclosion.",
+      "alt": "Arboréide, silhouette végétale à l’écorce sculptée"
+    },
+    "fees": {
+      "nom": "Fées végétales",
+      "trait": "Peau d’écorce, ailes de libellule, humeur joviale.",
+      "alt": "Fée végétale agenouillée, ailes de libellule déployées"
+    },
+    "ombres": {
+      "nom": "Ombres",
+      "trait": "Venues du cœur des brumes. Leurs yeux : deux puits noirs.",
+      "alt": "Portrait d’une Ombre aux yeux entièrement noirs"
+    },
+    "ursides": {
+      "nom": "Ursidés",
+      "trait": "Nomades, robustes, rarement là où on les attend.",
+      "alt": "Ursidé en armure de mailles, pipe à la bouche"
+    },
+    "cervides": {
+      "nom": "Cervidés",
+      "trait": "Idéalistes par nature.",
+      "alt": "Cervidée aux bois de cerf, drapée dans une cape"
+    },
+    "hybrides": {
+      "nom": "Hybrides",
+      "trait": "Une race jeune, déjà en voie d’extinction.",
+      "alt": "Hybride souriant aux oreilles pointues"
+    }
+  },
+  "Creatures": {
+    "gardien": {
+      "nom": "Gardien de fer-argent",
+      "menace": "Indestructible. Il traque, et ne s’arrête pas.",
+      "alt": "Gardien de fer-argent, silhouette élancée hérissée de lames"
+    },
+    "mycoides": {
+      "nom": "Mycoïdes",
+      "menace": "Spores, poison, maladie.",
+      "alt": "Deux mycoïdes, petites créatures champignons"
+    },
+    "gobelin": {
+      "nom": "Gobelins",
+      "menace": "Quand il y en a un, il y en a dix.",
+      "alt": "Gobelin en armure de cuir, sac au dos"
+    },
+    "kutka": {
+      "nom": "Kutkas",
+      "menace": "Rapides. Leur charge est mortelle.",
+      "alt": "Kutka, grand oiseau coureur au plumage sombre"
+    }
+  },
+  "Epoques": {
+    "an0": {
+      "annee": "An 0",
+      "texte": "Première évocation. Un archiviste de Solstice reçoit une lettre… et la réponse qu’il n’a pas encore écrite."
+    },
+    "traite": {
+      "annee": "1428",
+      "texte": "Traité de Solstice et Nocturne. L’Empire humain est tombé ; naissent les Territoires Libres."
+    },
+    "nouvelEmpire": {
+      "annee": "1527",
+      "titre": "Nouvel Empire",
+      "texte": "Fantasy médiévale, cités-États, factions, expéditions dans la brume."
+    },
+    "expeditions": {
+      "annee": "Expéditions",
+      "texte": "L’âge industriel de la magie. Module d’époque à venir."
+    },
+    "orbite": {
+      "annee": "3491",
+      "texte": "Premier vol orbital d’un vaisseau de l’Hydre. Le fond des brumes reste inaccessible."
+    }
+  },
+  "Dice": {
+    "label": "Exemple · Escalader une paroi",
+    "setup": "Difficulté <strong>Commune (4+)</strong>, rang 2 — il faut deux dés à 4 ou plus.",
+    "rollLabel": "Jet de 3D6 : 5, 4 et 2",
+    "die": "Dé : {value}, {result, select, hit {réussite} other {échec}}",
+    "verdict": "Succès",
+    "detail": "2 réussites · 1 échec",
+    "ladderLabel": "Types de difficulté",
+    "ladderItem": "{name} · {score}"
+  },
+  "Difficultes": {
+    "nul": "Nul",
+    "commun": "Commun",
+    "heroique": "Héroïque",
+    "grandiose": "Grandiose",
+    "legendaire": "Légendaire",
+    "mythique": "Mythique"
+  },
+  "Magnitudes": {
+    "label": "Magnitudes d’une évocation",
+    "commune": "Commune",
+    "heroique": "Héroïque",
+    "grandiose": "Grandiose",
+    "legendaire": "Légendaire",
+    "mythique": "Mythique"
+  },
+  "Ouvrages": {
+    "moduleCoeur": {
+      "titre": "Module Cœur",
+      "description": "Règles, création de personnage, glyphes et l’époque du Nouvel Empire.",
+      "alt": "Couverture : Nouvel Empire, l’an 1527 AE"
+    },
+    "bestiaire": {
+      "titre": "Guide des Créatures",
+      "description": "Gardiens, créatures végétales et minérales, faune sauvage.",
+      "alt": "Couverture : Guide des Créatures"
+    },
+    "temple": {
+      "titre": "Le Temple Écarlate",
+      "description": "Aventure d’initiation en deux actes, cartes et PNJ inclus.",
+      "alt": "Couverture : Aventure Glyphes, Le Temple Écarlate"
+    },
+    "fiche": {
+      "titre": "Fiche de personnage",
+      "description": "Éditable, à remplir à l’écran ou à imprimer.",
+      "alt": "Aperçu de la fiche de personnage"
+    },
+    "format": "PDF · {size, number} Mo",
+    "downloadLabel": "Télécharger {title} (PDF, {size, number} Mo)"
+  },
+  "Univers": {
+    "label": "L’univers",
+    "title": "L’univers",
+    "lead": "Il y a des milliers d’années, la Brisure du Monde a fait disparaître les océans. À leur place : une brume où l’on peut marcher, respirer… et se perdre.",
+    "brume": {
+      "label": "La brume",
+      "title": "Une mer où l’on respire",
+      "p1": "Sur les côtes du monde connu, une brume se forme là où se trouvait la mer. On y entre doucement, comme dans l’eau, sauf qu’on n’y flotte pas et qu’on y respire.",
+      "p2": "À l’intérieur, les couleurs disparaissent : le monde n’est plus qu’une gamme de gris. Créatures hostiles, flore aux défenses mortelles, nuées hallucinogènes… et pourtant on y descend, pour la richesse, la science ou la gloire.",
+      "quote": "Le fond des brumes est toujours aussi dangereux et difficile d’accès. Et les nouvelles découvertes y sont fréquentes.",
+      "quoteBy": "Récit de Sarielle Frenn, 1527 AE"
+    },
+    "dieux": {
+      "label": "Existence, Espace, Monde",
+      "title": "Un ciel qui garde un secret",
+      "p1": "Monde est un dieu-concept fait planète, fils d’Existence et d’Espace. Lors de la Brisure, il fut fragmenté et ses océans s’échappèrent. Espace lui donna de sa substance pour les remplir : ainsi naquirent les mers des brumes.",
+      "p2": "Existence lui créa une lune supplémentaire, Ordre, pour cacher le deuxième soleil responsable de la sécheresse. Cet astre, Chaos, est éclipsé depuis en permanence : les nuits ont des reflets violets, et les aurores sont cyan et azur.",
+      "imageAlt": "Paysage peint : un fleuve, un navire et, dans le ciel, un soleil noir éclipsé"
+    },
+    "flux": {
+      "label": "Le Flux",
+      "title": "Là où dorment les glyphes",
+      "p1": "Le Flux est un plan d’existence volatil, inaccessible au corps. Les premiers évocateurs le décrivaient comme une mer déchaînée où l’âme plonge chercher le reflet d’un glyphe.",
+      "p2": "Les glyphes ne sont gravés qu’en partie dans la réalité ; leurs derniers fragments, les reflets, sont imprimés dans le Flux. Certains y voient le domaine des morts. L’Académie de Solstice, elle, penche pour la théorie de la vie : le Flux serait l’âme de l’univers."
+    },
+    "epoques": {
+      "label": "Les époques",
+      "title": "Un monde, plusieurs âges",
+      "text": "Les dates se comptent en AE, Après l’Évocation. Le Module Cœur se joue en 1527 ; d’autres époques suivront, avec les mêmes règles.",
+      "imageAlt": "Un vaisseau suspendu au-dessus de la brume"
+    },
+    "factions": {
+      "label": "Les factions",
+      "title": "Ceux qui tirent les fils",
+      "hydre": {
+        "nom": "L’Hydre",
+        "sous": "Confédération Marchande des Territoires Libres",
+        "texte": "Routes marchandes, péages, monnaie : la CMTL tient la logistique du monde connu. Elle est dirigée par un cercle de marchands élus, d’où son surnom et son blason."
+      },
+      "messagers": {
+        "nom": "Les Messagers",
+        "sous": "Culte de Mort",
+        "texte": "Fondé en 678 AE par une évocatrice revenue d’une tempête spirituelle. Autrefois ils accompagnaient les mourants ; aujourd’hui, leurs loges cachées vénèrent la mort."
+      },
+      "tisserands": {
+        "nom": "Les Tisserands",
+        "sous": "« Prédiction est pouvoir »",
+        "texte": "Liés à Destin, ils traquent les oracles, nés avec le glyphe de Vue gravé dans l’iris, pour lire les avenirs possibles et pousser le monde vers celui qui les arrange."
+      },
+      "academie": {
+        "nom": "L’Académie de Solstice",
+        "sous": "Sol’kerim",
+        "texte": "Anciennes Archives des connaissances impériales, elle recense, traque et forme ceux qui peuvent évoquer."
+      }
+    },
+    "atlas": {
+      "label": "Atlas",
+      "title": "Le monde connu",
+      "text": "Des Monts Gris à la côte méridionale, les Territoires Libres et leurs cités-États. Au-delà : la brume.",
+      "open": "Ouvrir la carte en grand"
+    }
+  },
+  "Jeu": {
+    "label": "Le jeu",
+    "title": "Le jeu",
+    "lead": "Des règles qui tiennent sur une page, une profondeur qui se découvre en jouant. Voici l’essentiel en cinq minutes.",
+    "regles": {
+      "label": "Les épreuves",
+      "title": "Les règles en cinq minutes",
+      "steps": {
+        "carac": {
+          "titre": "La caractéristique donne la taille du dé",
+          "texte": "Six caractéristiques — Puissance, Souplesse, Constitution pour le corps ; Foi, Esprit, Social pour l’âme. Chacune est un dé, du D4 au D12."
+        },
+        "aptitude": {
+          "titre": "L’aptitude donne le nombre de dés",
+          "texte": "Pied léger niveau 3 ? Vous lancez trois dés de Souplesse."
+        },
+        "difficulte": {
+          "titre": "Le type de difficulté fixe le score à atteindre",
+          "texte": "Chaque dé égal ou supérieur au TD est une réussite. Le MJ le garde secret jusqu’au lancer."
+        },
+        "rang": {
+          "titre": "Le rang dit combien de réussites il faut",
+          "texte": "Assez de réussites, et l’épreuve est un succès. Pour corser une scène, le MJ monte le rang avant la difficulté."
+        },
+        "points": {
+          "titre": "Les points de corps et d’âme font la différence",
+          "texte": "Dépensez-en un pour agrandir votre dé d’un cran : un D6 devient un D8. Vous en avez deux de chaque au départ."
+        }
+      }
+    },
+    "glyphes": {
+      "label": "Les glyphes",
+      "title": "S’immerger, évoquer, payer",
+      "p1": "Pour évoquer, l’évocateur plonge son âme dans le Flux et y cherche le reflet d’un glyphe. Le joueur choisit lui-même la difficulté de son immersion, de Commune à Mythique : plus profond, plus puissant.",
+      "p2": "Chaque dé qui manque la difficulté choisie donne un point de tempête spirituelle. L’évocation ronge l’âme, et peut la détruire.",
+      "glypheFeu": "Glyphe de Feu"
+    },
+    "peuples": {
+      "label": "Les peuples",
+      "title": "Choisissez qui vous êtes",
+      "text": "Chaque peuple apporte ses sens, ses bonus de caractéristiques et son histoire. En voici six ; le Module Cœur les détaille tous."
+    },
+    "creation": {
+      "label": "Créer un personnage",
+      "title": "Un personnage en cinq étapes",
+      "steps": {
+        "peuple": "Choisissez un peuple et ses bonus de caractéristiques.",
+        "caracs": "Vos six caractéristiques partent d’un D4 ; votre peuple et vos origines les font grandir.",
+        "aptitudes": "Vous avez un niveau dans toutes les aptitudes, plus cinq niveaux à répartir (trois au maximum dans une même aptitude).",
+        "points": "Notez deux points de corps, deux points d’âme et une résilience de 4.",
+        "glyphes": "Évocateur, sauvage ou marqué ? Décidez de votre rapport aux glyphes, et de ce qu’il vous coûtera."
+      },
+      "cta": "Télécharger la fiche de personnage"
+    }
+  },
+  "Temple": {
+    "label": "Aventure · Initiation",
+    "intro": "Une aventure en deux actes pour découvrir Glyphes, pensée pour les joueurs et les MJ qui débutent. Elle se joue au Nouvel Empire, ou à l’époque des Expéditions.",
+    "contenu": {
+      "label": "Dans le livret",
+      "title": "Ce que vous y trouverez",
+      "actes": "Deux actes, de l’auberge du Guêpier jusqu’au cœur de la brume.",
+      "cartes": "Les cartes de Deux-Rives et des archives.",
+      "pnj": "Les profils des PNJ en annexe, prêts à jouer.",
+      "conseils": "Des conseils pour mener : enjeux, approches, rythme."
+    },
+    "lieu": {
+      "label": "Deux-Rives",
+      "title": "Une ville coupée en deux",
+      "text": "Une petite cité du sud, séparée par un fleuve, où l’Académie de Solstice garde des archives. Vos personnages, eux, doivent 120 pièces d’argent à un négociant de l’Hydre.",
+      "planAlt": "Plan d’une auberge, extrait du livret",
+      "sceneAlt": "Un archiviste au milieu des rayonnages, croquis à l’encre"
+    },
+    "noSpoil": "Le reste ? Il est dans le livret. Les joueurs n’ont pas besoin d’en savoir plus.",
+    "cta": "Télécharger l’aventure",
+    "secondary": "Il vous faut aussi le Module Cœur"
+  },
+  "Ressources": {
+    "label": "Ressources",
+    "title": "Ressources",
+    "lead": "Tout est gratuit, en PDF et en français. Imprimez, partagez, jouez.",
+    "licence": "Les fichiers sont fournis pour un usage personnel et à la table. Pour toute autre utilisation, contactez le Studio 1D."
+  },
+  "Legal": {
+    "title": "Mentions légales",
+    "editeur": {
+      "title": "Éditeur",
+      "text": "Studio 1D. Adresse et directeur de la publication : à compléter."
+    },
+    "hebergeur": {
+      "title": "Hébergement",
+      "text": "Amazon Web Services EMEA SARL, 38 avenue John F. Kennedy, L-1855 Luxembourg."
+    },
+    "credits": {
+      "title": "Crédits",
+      "text": "Illustrations : Maia Cheverry. Textes et cartographie : Aoidos. Mise en page : Lee Tosphère. Les illustrations et textes de Glyphes appartiennent à leurs auteurs."
+    },
+    "donnees": {
+      "title": "Données personnelles",
+      "text": "Ce site ne dépose aucun cookie de suivi. L’adresse e-mail saisie pour la lettre d’information est transmise à notre prestataire d’envoi et sert uniquement à vous écrire ; vous pouvez vous désinscrire à tout moment."
+    }
+  },
+  "NotFound": {
+    "title": "Perdu dans la brume",
+    "text": "Cette page n’existe pas, ou elle a disparu avec les couleurs.",
+    "link": "Revenir à l’accueil"
+  }
+}

@@ -1,0 +1,63 @@
+.form,
+.field {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--color-encre-filet);
+  border-right: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-brume);
+  font: inherit;
+  font-size: var(--text-small);
+}
+
+.input::placeholder {
+  color: var(--color-cendre);
+}
+
+.input[data-focused] {
+  outline: none;
+  border-color: var(--color-aurore);
+}
+
+.input[data-invalid] {
+  border-color: var(--color-ecarlate-vif);
+}
+
+.submit {
+  padding: 18px 24px;
+  border: 0;
+  background: var(--color-brume);
+  color: var(--color-encre);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.submit[data-hovered] {
+  background: #fff;
+}
+
+.submit[data-focus-visible] {
+  outline: 2px solid var(--color-aurore);
+  outline-offset: 2px;
+}
+
+.error {
+  display: block;
+  margin-top: 10px;
+  font-size: var(--text-small);
+  color: #ff8a80; /* readable on Encre */
+}

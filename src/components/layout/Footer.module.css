@@ -1,0 +1,104 @@
+.communaute {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--color-encre-filet);
+}
+
+.filigrane {
+  position: absolute;
+  left: -120px;
+  top: -80px;
+  width: 460px;
+  height: auto;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 480px);
+  gap: var(--space-5);
+  align-items: center;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: clamp(0px, 14vw, 200px);
+}
+
+.title {
+  font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem);
+}
+
+.social {
+  display: flex;
+  gap: 28px;
+  margin-top: 24px;
+}
+
+.social a {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+}
+
+.social a:hover {
+  color: var(--color-aurore);
+}
+
+.bas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-4);
+  padding-block: var(--space-5) 48px;
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wordmark {
+  font-size: 2.5rem;
+}
+
+.small {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  font-size: 0.875rem;
+  color: var(--color-cendre);
+}
+
+.liens a {
+  text-decoration: none;
+}
+
+.liens a:hover {
+  color: var(--color-brume);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .intro {
+    padding-left: 0;
+  }
+}

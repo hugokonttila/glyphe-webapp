@@ -1,0 +1,18 @@
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.accent {
+  color: var(--color-aurore);
+}
+
+.h1 {
+  font-size: var(--text-h1);
+  line-height: 1.04;
+}
+
+.h2 {
+  font-size: var(--text-h2);
+}

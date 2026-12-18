@@ -1,0 +1,24 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.sigil {
+  position: absolute;
+  right: -80px;
+  top: -40px;
+  width: min(48vw, 560px);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.lead {
+  max-width: 640px;
+}

@@ -1,0 +1,15 @@
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.text {
+  margin: 0;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  line-height: 1.4;
+}
+
+.by {
+  font-size: var(--text-small);
+}
