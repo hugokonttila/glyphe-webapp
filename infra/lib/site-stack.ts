@@ -7,10 +7,14 @@ import {
   type StackProps,
   Validations,
 } from "aws-cdk-lib";
+import type * as acm from "aws-cdk-lib/aws-certificatemanager";
 import * as cloudfront from "aws-cdk-lib/aws-cloudfront";
 import * as origins from "aws-cdk-lib/aws-cloudfront-origins";
+import * as route53 from "aws-cdk-lib/aws-route53";
+import * as targets from "aws-cdk-lib/aws-route53-targets";
 import * as s3 from "aws-cdk-lib/aws-s3";
 import type { Construct } from "constructs";
+import type { SiteDomain } from "./certificate-stack";
 
 /** Path the 404 page is exported to (`src/app/[locale]/introuvable`). */
 export const NOT_FOUND_PAGE = "/fr/introuvable.html";
@@ -27,14 +31,22 @@ export const NOT_FOUND_PAGE = "/fr/introuvable.html";
  *   stack is deleted.
  * - A CloudFront Function does the locale routing and redirects that
  *   next-intl's middleware would do on a server (functions/routing.js).
+ * - The distribution answers on the custom domain, with the certificate from
+ *   CertificateStack (us-east-1), and A/AAAA alias records in the hosted zone.
  */
+export interface SiteStackProps extends StackProps {
+  readonly domain: SiteDomain;
+  /** Certificate for `domain.name`, from us-east-1 (CertificateStack). */
+  readonly certificate: acm.ICertificate;
+}
+
 export class SiteStack extends Stack {
   readonly siteBucket: s3.Bucket;
   readonly downloadsBucket: s3.Bucket;
   readonly distribution: cloudfront.Distribution;
 
-  constructor(scope: Construct, id: string, props?: StackProps) {
-    super(scope, id, props);
+  constructor(scope: Construct, id: string, props: SiteStackProps) {
+    super(scope, id, { ...props, crossRegionReferences: true });
 
     this.siteBucket = new s3.Bucket(this, "SiteBucket", {
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
@@ -91,6 +103,9 @@ export class SiteStack extends Stack {
     // (each deploy invalidates the distribution).
     this.distribution = new cloudfront.Distribution(this, "Distribution", {
       comment: "Glyphes site",
+      domainNames: [props.domain.name],
+      certificate: props.certificate,
+      minimumProtocolVersion: cloudfront.SecurityPolicyProtocol.TLS_V1_2_2021,
       priceClass: cloudfront.PriceClass.PRICE_CLASS_100,
       httpVersion: cloudfront.HttpVersion.HTTP2_AND_3,
       defaultBehavior: {
@@ -125,7 +140,28 @@ export class SiteStack extends Stack {
       })),
     });
 
+    const zone = route53.HostedZone.fromHostedZoneAttributes(this, "Zone", {
+      hostedZoneId: props.domain.hostedZoneId,
+      zoneName: props.domain.zoneName,
+    });
+    const alias = route53.RecordTarget.fromAlias(
+      new targets.CloudFrontTarget(this.distribution),
+    );
+    new route53.ARecord(this, "AliasIPv4", {
+      zone,
+      recordName: props.domain.name,
+      target: alias,
+    });
+    new route53.AaaaRecord(this, "AliasIPv6", {
+      zone,
+      recordName: props.domain.name,
+      target: alias,
+    });
+
     new CfnOutput(this, "SiteUrl", {
+      value: `https://${props.domain.name}`,
+    });
+    new CfnOutput(this, "CloudFrontUrl", {
       value: `https://${this.distribution.distributionDomainName}`,
     });
     new CfnOutput(this, "DistributionId", {
@@ -158,11 +194,6 @@ export class SiteStack extends Stack {
       {
         id: "AwsSolutions-CFR3",
         reason: "Access logging not needed at this traffic level.",
-      },
-      {
-        id: "AwsSolutions-CFR4",
-        reason:
-          "Uses the default *.cloudfront.net certificate until a custom domain is added; TLS policy is set with the custom certificate.",
       },
     );
   }

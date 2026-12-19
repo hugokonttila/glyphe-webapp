@@ -46,10 +46,13 @@ jobs:
           role-session-name: glyphes-deploy-${{ github.run_id }}
           aws-region: ${{ env.AWS_REGION }}
 
+      # --exclusively: the certificate (us-east-1) and the deploy role stacks
+      # are deployed by hand, see infra/README.md.
       - name: Deploy infrastructure (GlyphesSite stack)
         working-directory: infra
         run: >-
           npx cdk deploy GlyphesSite
+          --exclusively
           --require-approval never
           --outputs-file cdk-outputs.json
           -c region="$AWS_REGION"
@@ -68,8 +71,8 @@ jobs:
       - name: Build the static export
         run: npm run build
         env:
-          # Canonical URLs, sitemap and hreflang. Set the SITE_URL variable once
-          # a custom domain exists; until then the CloudFront URL is used.
+          # Canonical URLs, sitemap and hreflang: the domain from the stack
+          # outputs. The SITE_URL variable overrides it if ever needed.
           NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || steps.stack.outputs.site_url }}
 
       - name: Upload and invalidate

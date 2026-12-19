@@ -1,14 +1,28 @@
 import { describe, it } from "node:test";
 import { App } from "aws-cdk-lib";
 import { Match, Template } from "aws-cdk-lib/assertions";
+import { CertificateStack, type SiteDomain } from "../lib/certificate-stack";
 import { GithubDeployStack } from "../lib/github-deploy-stack";
 import { NOT_FOUND_PAGE, SiteStack } from "../lib/site-stack";
 
 const env = { account: "111111111111", region: "eu-west-3" };
+const domain: SiteDomain = {
+  name: "glyphe.example.fi",
+  zoneName: "glyphe.example.fi",
+  hostedZoneId: "Z0000000000000000000",
+};
 
 function synth() {
   const app = new App();
-  const site = new SiteStack(app, "Site", { env });
+  const certificate = new CertificateStack(app, "Certificate", {
+    env: { ...env, region: "us-east-1" },
+    domain,
+  });
+  const site = new SiteStack(app, "Site", {
+    env,
+    domain,
+    certificate: certificate.certificate,
+  });
   const deploy = new GithubDeployStack(app, "Deploy", {
     env,
     repository: "owner/repo",
@@ -16,6 +30,7 @@ function synth() {
     site,
   });
   return {
+    certificate: Template.fromStack(certificate),
     site: Template.fromStack(site),
     deploy: Template.fromStack(deploy),
   };
@@ -78,6 +93,50 @@ describe("SiteStack", () => {
         ],
       }),
     });
+  });
+});
+
+describe("Custom domain", () => {
+  const { certificate, site } = synth();
+
+  it("issues a DNS-validated certificate for the domain", () => {
+    certificate.hasResourceProperties("AWS::CertificateManager::Certificate", {
+      DomainName: domain.name,
+      ValidationMethod: "DNS",
+      DomainValidationOptions: [
+        { DomainName: domain.name, HostedZoneId: domain.hostedZoneId },
+      ],
+    });
+  });
+
+  it("serves the domain over TLS 1.2+", () => {
+    site.hasResourceProperties("AWS::CloudFront::Distribution", {
+      DistributionConfig: Match.objectLike({
+        Aliases: [domain.name],
+        ViewerCertificate: Match.objectLike({
+          MinimumProtocolVersion: "TLSv1.2_2021",
+          SslSupportMethod: "sni-only",
+        }),
+      }),
+    });
+  });
+
+  it("points IPv4 and IPv6 alias records at the distribution", () => {
+    for (const Type of ["A", "AAAA"]) {
+      site.hasResourceProperties("AWS::Route53::RecordSet", {
+        Name: `${domain.name}.`,
+        Type,
+        HostedZoneId: domain.hostedZoneId,
+        AliasTarget: Match.objectLike({
+          DNSName: {
+            "Fn::GetAtt": [
+              Match.stringLikeRegexp("^Distribution"),
+              "DomainName",
+            ],
+          },
+        }),
+      });
+    }
   });
 });
 
