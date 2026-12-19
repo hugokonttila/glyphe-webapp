@@ -2,10 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "glyphes-start",
+      "name": "glyphes-preview",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "start"],
-      "port": 3000
+      "runtimeArgs": ["run", "preview"],
+      "port": 4173
     },
     {
       "name": "glyphes-dev",

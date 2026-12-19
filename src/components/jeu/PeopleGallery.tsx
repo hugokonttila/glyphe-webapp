@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { type PeupleId, peuples } from "@/data/jeu";
 import styles from "./PeopleGallery.module.css";
 
@@ -15,7 +15,7 @@ export function PeopleGallery({ ids }: Props) {
       {list.map((p) => (
         <li key={p.id} className={styles.card}>
           <div className={styles.figure}>
-            <Image
+            <ArtImage
               src={p.image}
               alt={t(`${p.id}.alt`)}
               sizes="(max-width: 767px) 70vw, (max-width: 1200px) 30vw, 300px"

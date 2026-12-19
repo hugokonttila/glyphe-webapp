@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import cervide from "@/assets/art/cervide.png";
 import hybride from "@/assets/art/hybride.png";
 import brume from "@/assets/art/texture_brume.png";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { Sigil } from "@/components/ui/Sigil";
 import styles from "./Hero.module.css";
@@ -14,14 +14,14 @@ export function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-titre">
       <div className={styles.fond} aria-hidden="true">
-        <Image
+        <ArtImage
           src={brume}
           alt=""
           sizes="120vw"
           className={`${styles.brume} ${styles.brume1}`}
           preload
         />
-        <Image
+        <ArtImage
           src={brume}
           alt=""
           sizes="120vw"
@@ -31,14 +31,14 @@ export function Hero() {
       </div>
 
       <div className={styles.personnages}>
-        <Image
+        <ArtImage
           src={hybride}
           alt={t("altHybride")}
           sizes="(max-width: 767px) 1px, 460px"
           className={styles.hybride}
           loading="eager"
         />
-        <Image
+        <ArtImage
           src={cervide}
           alt={t("altCervide")}
           sizes="(max-width: 767px) 80vw, 420px"

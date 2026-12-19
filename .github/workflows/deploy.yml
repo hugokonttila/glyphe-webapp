@@ -1,0 +1,76 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer push waits instead of cancelling a deploy halfway.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: Deploy to production
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The AWS role only trusts jobs running in this GitHub environment.
+    environment:
+      name: production
+      url: ${{ steps.stack.outputs.site_url }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'eu-west-3' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-site
+
+      - name: Install infrastructure dependencies
+        working-directory: infra
+        run: npm ci
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-session-name: glyphes-deploy-${{ github.run_id }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy infrastructure (GlyphesSite stack)
+        working-directory: infra
+        run: >-
+          npx cdk deploy GlyphesSite
+          --require-approval never
+          --outputs-file cdk-outputs.json
+          -c region="$AWS_REGION"
+
+      - name: Read stack outputs
+        id: stack
+        working-directory: infra
+        run: |
+          node -e '
+            const o = require("./cdk-outputs.json").GlyphesSite;
+            console.log(`site_url=${o.SiteUrl}`);
+            console.log(`bucket=${o.SiteBucketName}`);
+            console.log(`distribution_id=${o.DistributionId}`);
+          ' >> "$GITHUB_OUTPUT"
+
+      - name: Build the static export
+        run: npm run build
+        env:
+          # Canonical URLs, sitemap and hreflang. Set the SITE_URL variable once
+          # a custom domain exists; until then the CloudFront URL is used.
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || steps.stack.outputs.site_url }}
+
+      - name: Upload and invalidate
+        run: scripts/upload-site.sh "${{ steps.stack.outputs.bucket }}" "${{ steps.stack.outputs.distribution_id }}"

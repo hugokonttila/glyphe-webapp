@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { creatures } from "@/data/jeu";
 import styles from "./CreatureLineup.module.css";
 
@@ -17,7 +17,7 @@ export function CreatureLineup() {
             className={styles.creature}
             style={{ "--h": c.hauteur } as CSSProperties}
           >
-            <Image
+            <ArtImage
               src={c.image}
               alt={t(`${c.id}.alt`)}
               sizes="(max-width: 767px) 45vw, 260px"

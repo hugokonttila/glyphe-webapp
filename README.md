@@ -7,15 +7,16 @@ Design source of truth: the Paper file **Glyphe** (snapshots in `design/exports/
 ## Stack
 
 Next.js 16 (App Router) · React 19 · TypeScript · CSS Modules · React Aria Components · next-intl · Biome.
-Every page is pre-rendered for each locale (French at `/`, English draft at `/en`).
+Every page is pre-rendered for each locale (French at `/`, English draft at `/en`) and exported as static files (`output: "export"`).
+Hosting: S3 + CloudFront on AWS, defined with CDK in [`infra/`](infra/README.md); GitHub Actions checks every pull request and deploys `main`.
 
 ## Commands
 
 ```sh
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # production build
-npm run start    # serve the build
+npm run build    # static export to out/ (+ image optimisation)
+npm run preview  # serve out/ like CloudFront does: http://localhost:4173
 npm run lint     # Biome: lint + format check
 npm run format   # Biome: format in place
 npx tsc --noEmit # type check
@@ -35,13 +36,16 @@ The PDFs are not in git. For local downloads, copy them into `public/telechargem
 | `src/components/jeu` | Game components (DiceDemo, EraTimeline, PeopleGallery, CreatureLineup, BookShelf…). |
 | `src/components/home` | Home page sections. |
 | `src/app/[locale]` | Routes. |
-| `src/i18n`, `src/proxy.ts` | next-intl routing and locale middleware. |
-| `src/assets/art` | Artwork extracted from the PDFs (Git LFS). |
+| `src/i18n` | next-intl routing. On AWS, locale routing is done by a CloudFront Function (`infra/functions/routing.js`). |
+| `src/assets/art` | Artwork extracted from the PDFs (Git LFS). Rendered through `ArtImage`, resized to WebP at build time. |
+| `infra/` | AWS CDK app: S3 + CloudFront, routing function, GitHub deploy role. See [`infra/README.md`](infra/README.md). |
+| `.github/workflows` | `ci.yml` (pull requests), `deploy.yml` (push to `main`). |
+| `scripts/` | `serve-export.mjs` (`npm run preview`), `upload-site.sh` (upload `out/` + invalidate CloudFront). |
 
 ## Environment variables
 
 | Name | Purpose | Default |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, hreflang | `http://localhost:3000` |
-| `NEXT_PUBLIC_DOWNLOADS_BASE_URL` | Where the PDFs are served from (S3 + CloudFront in production) | `/telechargements` |
+| `NEXT_PUBLIC_DOWNLOADS_BASE_URL` | Where the PDFs are served from (same CloudFront distribution in production) | `/telechargements` |
 | `NEXT_PUBLIC_NEWSLETTER_ACTION` | Newsletter provider form endpoint; the form is inactive until set | — |

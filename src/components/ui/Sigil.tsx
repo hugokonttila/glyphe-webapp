@@ -1,4 +1,4 @@
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
 import a from "@/assets/art/glyphe_a.png";
 import aBlanc from "@/assets/art/glyphe_a_blanc.png";
 import feu from "@/assets/art/glyphe_feu.png";
@@ -7,6 +7,7 @@ import transfert from "@/assets/art/glyphe_transfert.png";
 import transfertBlanc from "@/assets/art/glyphe_transfert_blanc.png";
 import vue from "@/assets/art/glyphe_vue.png";
 import vueBlanc from "@/assets/art/glyphe_vue_blanc.png";
+import { ArtImage } from "@/components/ui/ArtImage";
 import styles from "./Sigil.module.css";
 
 const sigils: Record<
@@ -46,7 +47,7 @@ export function Sigil({
 }: Props) {
   const src = onDark ? sigils[name].clair : sigils[name].sombre;
   return (
-    <Image
+    <ArtImage
       src={src}
       alt={alt ?? ""}
       aria-hidden={alt ? undefined : true}

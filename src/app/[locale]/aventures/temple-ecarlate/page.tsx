@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import deuxRives from "@/assets/art/deux_rives.png";
 import plan from "@/assets/art/guinguette_plan.png";
 import archiviste from "@/assets/art/parlementer.png";
 import temple from "@/components/home/Temple.module.css";
 import styles from "@/components/pages/Inner.module.css";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { ouvrage } from "@/data/jeu";
@@ -39,7 +39,7 @@ function TempleEcarlate() {
         aria-labelledby="temple-titre"
       >
         <figure className={temple.peinture}>
-          <Image
+          <ArtImage
             src={deuxRives}
             alt={th("imageAlt")}
             sizes="(max-width: 900px) 100vw, 55vw"
@@ -81,7 +81,7 @@ function TempleEcarlate() {
               ))}
             </ul>
           </div>
-          <Image
+          <ArtImage
             src={plan}
             alt={t("lieu.planAlt")}
             sizes="(max-width: 900px) 100vw, 520px"
@@ -93,7 +93,7 @@ function TempleEcarlate() {
 
       <section className="clair section" aria-labelledby="lieu">
         <div className={`wrap ${styles.split}`}>
-          <Image
+          <ArtImage
             src={archiviste}
             alt={t("lieu.sceneAlt")}
             sizes="(max-width: 900px) 100vw, 480px"

@@ -4,13 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && next-image-export-optimizer",
     "lint": "biome check",
-    "format": "biome format --write"
+    "format": "biome format --write",
+    "preview": "node scripts/serve-export.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
+    "next-image-export-optimizer": "^1.21.2",
     "next-intl": "^4.17.4",
     "react": "19.3.1",
     "react-aria-components": "^1.23.0",

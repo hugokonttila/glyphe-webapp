@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import sceau from "@/assets/art/glyphe_transfert_blanc.png";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { Link } from "@/i18n/navigation";
 import { navItems, social } from "@/lib/site";
 import styles from "./Footer.module.css";
@@ -14,7 +14,7 @@ export function Footer() {
   return (
     <footer className="encre">
       <section className={styles.communaute} aria-labelledby="communaute-titre">
-        <Image
+        <ArtImage
           src={sceau}
           alt=""
           aria-hidden="true"

@@ -1,6 +1,6 @@
 # Glyphes — marketing website: identity & spec
 
-*Draft v0.2 · 2026-12-18 · working language EN, site content FR · v0.2: stack moved from Astro to Next.js (§7)*
+*Draft v0.3 · 2026-12-19 · working language EN, site content FR · v0.2: stack moved from Astro to Next.js (§7) · v0.3: hosting is a static export on S3 + CloudFront, defined in CDK (§7)*
 
 Design source of truth: Paper file **Glyphe** (page *Identité visuelle* + page *Site — Accueil*).
 Snapshots: [`design/exports/identite-visuelle.jpg`](../../design/exports/identite-visuelle.jpg) · [`accueil-desktop.jpg`](../../design/exports/accueil-desktop.jpg) · [`accueil-mobile.jpg`](../../design/exports/accueil-mobile.jpg)
@@ -178,13 +178,15 @@ All styling through the CSS custom properties exported from Paper (§3.1, plus s
 | Components | React Aria Components for the interactive pieces only: mobile menu (`DialogTrigger`/`Modal`), newsletter form (`Form`/`TextField`, localised validation). |
 | i18n | `next-intl`: `[locale]` segment, `localePrefix: "as-needed"` (FR at `/`, EN at `/en`), `localeDetection: false`. All strings in `messages/{fr,en}.json`, typed against `fr.json`. Game data (`src/data/jeu.ts`) holds ids and images only; its text lives in the messages under the same ids. |
 | Fonts | `next/font/google`, self-hosted: Limelight 400, Poppins 300–600, Cormorant Garamond 500 italic (not preloaded). |
-| Images | `next/image` with static imports from `src/assets/art` → AVIF/WebP at the right width. |
+| Images | Static imports from `src/assets/art` rendered by `ArtImage` (next-image-export-optimizer): resized to WebP at 10 widths at build time, no image server. |
 | Motion | Pure CSS: fog drift (keyframes), section reveal and sigil awakening via scroll-driven animations (`animation-timeline: view()`), with a static fallback and `prefers-reduced-motion` respected. No JS for motion. |
 | Mobile CTA | Pure CSS sticky bar inside a wrapper that ends just before the Ressources section. |
 | SEO | Metadata API per page, canonical + `hreflang` alternates, `sitemap.ts`, `robots.ts`. To do: OG images, JSON-LD. |
 | Quality | Biome (lint + format, Next/React domains), `tsc --noEmit`. Tests (Vitest, Playwright) once there is logic. |
 
-**Hosting (AWS):** AWS Amplify Gen 3 on the free Basic plan for the site (100 GB transfer, 1M requests, 5 vCPU-hours of build/SSR/image compute per month; delivery pauses, without charge, if exceeded). PDFs on **S3 + CloudFront** (pay-as-you-go always-free tier: 1 TB and 10M requests a month), wired through `NEXT_PUBLIC_DOWNLOADS_BASE_URL`. Expected cost at launch ≈ $0.50/month (Route 53 zone) + the domain. Move to Amplify Pro ($20/month) if traffic outgrows Basic.
+**Hosting (AWS), decided 2026-12-19:** `output: "export"` → private S3 bucket behind CloudFront (origin access control), all in AWS CDK (`infra/`). Chosen over Next.js-on-Lambda (cdk-nextjs / OpenNext) and Amplify Hosting because every page is already pre-rendered: no runtime to operate, ≈ $0/month inside the CloudFront and S3 free tiers. What the Node server did moves to CloudFront: locale routing and redirects in a CloudFront Function (`infra/functions/routing.js`, unit-tested), security headers in a response headers policy, the 404 as an exported page served by an error response. PDFs in a separate retained bucket under `/telechargements/*` on the same distribution. Trade-off: any future server logic (newsletter handler, AI-play) is a separate service, which §11 already assumed.
+
+**CI/CD:** GitHub Actions. Pull requests: Biome, type check, static build, CDK type check + tests + `cdk synth --strict` with cdk-nag (AwsSolutions). Push to `main`: the same checks, then `cdk deploy GlyphesSite`, build with the site URL, `aws s3 sync` (hashed assets immutable, pages edge-cached until the deploy's `/*` invalidation). AWS access via GitHub OIDC: a role in its own stack, trusted only for the `production` environment, which is restricted to `main`.
 
 **Environment variables:** `NEXT_PUBLIC_SITE_URL` (canonical URLs), `NEXT_PUBLIC_DOWNLOADS_BASE_URL` (PDF CDN, defaults to `/telechargements`), `NEXT_PUBLIC_NEWSLETTER_ACTION` (provider form endpoint; the form is inactive until set).
 
@@ -218,7 +220,7 @@ French at `/`, English draft at `/en`. Every UI string and every piece of copy l
 2. ~~Home page (desktop + mobile), downloads wired.~~ Done.
 3. ~~`/ressources`, `/aventures/temple-ecarlate`, legal page, `/jeu`, `/univers`.~~ Done (legal page has publisher details to complete).
 4. Authors' answers to §12; real community links; newsletter provider.
-5. Amplify + S3/CloudFront setup, domain, analytics, OG images, Lighthouse pass, launch.
+5. ~~CDK (S3 + CloudFront) and GitHub Actions pipeline.~~ Done. Then: domain, analytics, OG images, CSP, Lighthouse pass, launch.
 6. English review.
 
 ---

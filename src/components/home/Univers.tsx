@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import carte from "@/assets/art/carte_brumes.png";
 import { EraTimeline } from "@/components/jeu/EraTimeline";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { Quote } from "@/components/ui/Quote";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -28,7 +28,7 @@ export function Univers() {
           </div>
         </div>
         <div className={styles.carte} data-reveal>
-          <Image
+          <ArtImage
             src={carte}
             alt={t("mapAlt")}
             sizes="(max-width: 900px) 100vw, 720px"

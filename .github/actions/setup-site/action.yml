@@ -1,0 +1,40 @@
+name: Set up the site build
+description: >-
+  Node.js, npm dependencies and the Git LFS artwork. LFS objects and optimised
+  images are cached: GitHub's free LFS bandwidth is limited (1 GB/month) and the
+  art is about 23 MB per checkout.
+
+runs:
+  using: composite
+  steps:
+    - name: List LFS objects
+      shell: bash
+      run: git lfs ls-files --long | cut -d ' ' -f1 | sort > .lfs-assets-id
+
+    - name: Restore LFS cache
+      uses: actions/cache@v6
+      with:
+        path: .git/lfs
+        key: lfs-${{ hashFiles('.lfs-assets-id') }}
+
+    - name: Fetch LFS objects
+      shell: bash
+      run: git lfs pull
+
+    - name: Restore optimised images
+      uses: actions/cache@v6
+      with:
+        path: |
+          public/img
+          public/images/next-image-export-optimizer-hashes.json
+        key: img-${{ hashFiles('.lfs-assets-id', 'next.config.ts') }}
+
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+        cache-dependency-path: package-lock.json
+
+    - name: Install dependencies
+      shell: bash
+      run: npm ci

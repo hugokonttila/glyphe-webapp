@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import deuxRives from "@/assets/art/deux_rives.png";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { Button } from "@/components/ui/Button";
 import { ouvrage } from "@/data/jeu";
 import { downloadUrl } from "@/lib/downloads";
@@ -16,7 +16,7 @@ export function Temple() {
       aria-labelledby="temple-titre"
     >
       <figure className={styles.peinture}>
-        <Image
+        <ArtImage
           src={deuxRives}
           alt={t("imageAlt")}
           sizes="(max-width: 900px) 100vw, 55vw"

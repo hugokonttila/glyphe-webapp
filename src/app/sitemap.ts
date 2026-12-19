@@ -3,6 +3,8 @@ import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 const pages = [
   "/",
   "/univers",

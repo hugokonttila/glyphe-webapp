@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { DownloadIcon } from "@/components/ui/icons";
 import { ouvrages } from "@/data/jeu";
 import { downloadUrl } from "@/lib/downloads";
@@ -19,7 +19,7 @@ export function BookShelf() {
             <div
               className={`${styles.cover} ${"paysage" in o ? styles.paysage : ""}`}
             >
-              <Image
+              <ArtImage
                 src={o.image}
                 alt={t(`${o.id}.alt`)}
                 sizes="(max-width: 767px) 80vw, (max-width: 1200px) 45vw, 300px"

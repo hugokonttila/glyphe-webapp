@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import carte from "@/assets/art/carte_brumes.png";
 import traversee from "@/assets/art/traversee.png";
 import vaisseau from "@/assets/art/vaisseau.png";
 import { EraTimeline } from "@/components/jeu/EraTimeline";
 import styles from "@/components/pages/Inner.module.css";
+import { ArtImage } from "@/components/ui/ArtImage";
 import { PageHero } from "@/components/ui/PageHero";
 import { Quote } from "@/components/ui/Quote";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -69,7 +69,7 @@ function Univers() {
             <p className="muted">{t("dieux.p1")}</p>
             <p className="muted">{t("dieux.p2")}</p>
           </div>
-          <Image
+          <ArtImage
             src={traversee}
             alt={t("dieux.imageAlt")}
             sizes="(max-width: 900px) 100vw, 560px"
@@ -103,7 +103,7 @@ function Univers() {
             />
             <p className="muted">{t("epoques.text")}</p>
           </div>
-          <Image
+          <ArtImage
             src={vaisseau}
             alt={t("epoques.imageAlt")}
             sizes="(max-width: 900px) 100vw, 560px"
@@ -158,7 +158,7 @@ function Univers() {
             target="_blank"
             rel="noopener"
           >
-            <Image
+            <ArtImage
               src={carte}
               alt={th("mapAlt")}
               sizes="(max-width: 1340px) 100vw, 1280px"
