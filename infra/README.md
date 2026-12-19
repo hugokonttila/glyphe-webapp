@@ -16,7 +16,7 @@ visitor ──▶ CloudFront ── CloudFront Function (routing.js) ───�
 | `GlyphesSite` | Site bucket, downloads bucket (retained), CloudFront distribution, routing function, security headers policy | GitHub Actions on every push to `main` (and by hand) |
 | `GlyphesGithubDeploy` | GitHub OIDC provider and the deploy role | By hand only, so a workflow can't widen its own permissions |
 
-- **Region:** `eu-west-3` (Paris). CloudFront itself is global. Override with `-c region=…`.
+- **Account and region:** `302659309046` in `eu-west-3` (Paris), pinned in [`bin/glyphes.ts`](bin/glyphes.ts). A deploy with credentials for any other account fails. CloudFront itself is global. Override with `-c account=…` / `-c region=…`.
 - **Routing:** [`functions/routing.js`](functions/routing.js) does what next-intl's middleware did. French has no URL prefix and English is under `/en`. `/fr/…` and trailing slashes redirect. `/aventures` goes to the only adventure. Missing paths get the French 404 page with a 404 status.
 - **Tests:** [`test/`](test). `npm run preview` at the repo root serves `out/` through the same function, so you can check the export locally.
 - **cdk-nag (AwsSolutions):** runs on every synth and fails it on new findings. The accepted findings are acknowledged in code, with reasons: access logs, WAF, geo restriction, and the TLS policy, which waits for the custom domain.
@@ -29,11 +29,11 @@ Run these with credentials for the target account (`aws login`), from `infra/`. 
 npm ci
 
 # 1. Bootstrap CDK in the account/region (once per account and region)
-npx cdk bootstrap aws://<ACCOUNT_ID>/eu-west-3
+npx cdk bootstrap aws://302659309046/eu-west-3
 
 # 2. Create everything. If the account already has a GitHub OIDC provider
 #    (only one per account is allowed), add:
-#    -c githubOidcProviderArn=arn:aws:iam::<ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com
+#    -c githubOidcProviderArn=arn:aws:iam::302659309046:oidc-provider/token.actions.githubusercontent.com
 npx cdk deploy GlyphesSite GlyphesGithubDeploy --outputs-file cdk-outputs.json
 
 # 3. Upload the PDFs (not in git) to the downloads bucket

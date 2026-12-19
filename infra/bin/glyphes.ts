@@ -6,9 +6,11 @@ import { SiteStack } from "../lib/site-stack";
 
 const app = new App();
 
-// Overridable with `-c region=...` / `-c account=...`.
+// The dedicated Glyphes AWS account. Pinned so that a deploy with credentials
+// for another account fails instead of creating the site there.
+// Overridable with `-c account=...` / `-c region=...`.
 const env = {
-  account: app.node.tryGetContext("account") ?? process.env.CDK_DEFAULT_ACCOUNT,
+  account: app.node.tryGetContext("account") ?? "302659309046",
   region: app.node.tryGetContext("region") ?? "eu-west-3",
 };
 

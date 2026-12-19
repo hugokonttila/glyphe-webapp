@@ -55,5 +55,3 @@ jobs:
       # cdk-nag runs during synth and fails it on unacknowledged findings.
       - name: Synth
         run: npx cdk synth --strict --quiet
-        env:
-          CDK_DEFAULT_ACCOUNT: "000000000000"
