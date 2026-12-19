@@ -22,8 +22,9 @@ jobs:
       - name: Lint and format (Biome)
         run: npx biome ci
 
+      # Generates next-env.d.ts and .next/types (not committed) first.
       - name: Type check
-        run: npx tsc --noEmit
+        run: npm run typecheck
 
       - name: Build the static export
         run: npm run build

@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build && next-image-export-optimizer",
     "lint": "biome check",
+    "typecheck": "next typegen && tsc --noEmit",
     "format": "biome format --write",
     "preview": "node scripts/serve-export.mjs"
   },

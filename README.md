@@ -19,7 +19,7 @@ npm run build    # static export to out/ (+ image optimisation)
 npm run preview  # serve out/ like CloudFront does: http://localhost:4173
 npm run lint     # Biome: lint + format check
 npm run format   # Biome: format in place
-npx tsc --noEmit # type check
+npm run typecheck # generate Next types, then tsc
 ```
 
 The PDFs are not in git. For local downloads, copy them into `public/telechargements/`
