@@ -25,7 +25,7 @@ function synth() {
   });
   const deploy = new GithubDeployStack(app, "Deploy", {
     env,
-    repository: "owner/repo",
+    repository: { owner: "owner", ownerId: 11, name: "repo", id: 22 },
     githubEnvironment: "production",
     site,
   });
@@ -143,6 +143,8 @@ describe("Custom domain", () => {
 describe("GithubDeployStack", () => {
   const { deploy } = synth();
 
+  // GitHub's immutable subject format: owner and repository IDs, so a
+  // recreated repository with the same name does not match.
   it("only trusts the production environment of the repository", () => {
     deploy.hasResourceProperties("AWS::IAM::Role", {
       AssumeRolePolicyDocument: Match.objectLike({
@@ -153,7 +155,7 @@ describe("GithubDeployStack", () => {
               StringEquals: {
                 "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
                 "token.actions.githubusercontent.com:sub":
-                  "repo:owner/repo:environment:production",
+                  "repo:owner@11/repo@22:environment:production",
               },
             },
           }),

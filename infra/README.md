@@ -50,6 +50,7 @@ Then, on GitHub (repository settings):
 1. Create a **`main`** branch. Deploys run on pushes to it.
 2. **Environments → New environment → `production`**. Under *Deployment branches and tags*, choose *Selected branches and tags* and add `main`.
    **This restriction is what limits deploys to `main`.** The AWS role trusts any job that runs in the `production` environment.
+   The trust uses GitHub's immutable OIDC subject, `repo:hugokonttila@22716866/glyphe-webapp@1502131135:environment:production` (owner and repository IDs), so a repository recreated under the same name can't deploy. Check it with `GET /repos/hugokonttila/glyphe-webapp/actions/oidc/customization/sub`.
 3. **Secrets and variables → Actions → Variables**:
    - `AWS_DEPLOY_ROLE_ARN`: the `DeployRoleArn` output of `GlyphesGithubDeploy`
    - `AWS_REGION`: `eu-west-3`

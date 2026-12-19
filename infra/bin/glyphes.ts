@@ -41,7 +41,12 @@ const site = new SiteStack(app, "GlyphesSite", {
 new GithubDeployStack(app, "GlyphesGithubDeploy", {
   env,
   description: "Glyphes: IAM role for GitHub Actions deploys (OIDC)",
-  repository: "hugokonttila/glyphe-webapp",
+  repository: {
+    owner: "hugokonttila",
+    ownerId: 22716866,
+    name: "glyphe-webapp",
+    id: 1502131135,
+  },
   githubEnvironment: "production",
   site,
   existingOidcProviderArn: app.node.tryGetContext("githubOidcProviderArn"),

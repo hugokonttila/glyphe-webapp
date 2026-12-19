@@ -12,9 +12,19 @@ import type { SiteStack } from "./site-stack";
 const GITHUB_OIDC_URL = "https://token.actions.githubusercontent.com";
 const GITHUB_OIDC_HOST = "token.actions.githubusercontent.com";
 
+/**
+ * The GitHub repository allowed to deploy. The IDs are in the repository's OIDC
+ * subject (`GET /repos/{owner}/{repo}/actions/oidc/customization/sub`).
+ */
+export interface GithubRepository {
+  readonly owner: string;
+  readonly ownerId: number;
+  readonly name: string;
+  readonly id: number;
+}
+
 export interface GithubDeployStackProps extends StackProps {
-  /** `owner/name` of the GitHub repository allowed to deploy. */
-  readonly repository: string;
+  readonly repository: GithubRepository;
   /** GitHub environment the deploy job runs in; only that job can assume the role. */
   readonly githubEnvironment: string;
   readonly site: SiteStack;
@@ -48,13 +58,18 @@ export class GithubDeployStack extends Stack {
         clientIds: ["sts.amazonaws.com"],
       }).oidcProviderArn;
 
+    // GitHub's immutable subject format, with owner and repository IDs: a
+    // repository recreated under the same name does not match.
+    const repo = props.repository;
+    const subject = `repo:${repo.owner}@${repo.ownerId}/${repo.name}@${repo.id}:environment:${props.githubEnvironment}`;
+
     this.role = new iam.Role(this, "DeployRole", {
-      description: `GitHub Actions deploy role for ${props.repository}`,
+      description: `GitHub Actions deploy role for ${repo.owner}/${repo.name}`,
       maxSessionDuration: Duration.hours(1),
       assumedBy: new iam.WebIdentityPrincipal(providerArn, {
         StringEquals: {
           [`${GITHUB_OIDC_HOST}:aud`]: "sts.amazonaws.com",
-          [`${GITHUB_OIDC_HOST}:sub`]: `repo:${props.repository}:environment:${props.githubEnvironment}`,
+          [`${GITHUB_OIDC_HOST}:sub`]: subject,
         },
       }),
     });
